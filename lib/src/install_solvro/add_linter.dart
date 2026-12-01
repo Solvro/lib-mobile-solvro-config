@@ -11,7 +11,7 @@ include: package:solvro_config/$yamlName.yaml
 
 plugins:
   riverpod_lint:
-    version: ^3.1.3
+    version: ^3.2.0
     diagnostics:
       provider_dependencies: false # this works weirdly
 ${yamlName == "app" ? _solvroCustomLinterPlugin : ""}""";
@@ -21,7 +21,7 @@ ${yamlName == "app" ? _solvroCustomLinterPlugin : ""}""";
 
 const _solvroCustomLinterPlugin = """
   solvro_config:
-    version: ^1.8.4-dev
+    version: ^1.10.0
     diagnostics:
       provider_dependencies: false # this works weirdly
     haptic_wrappers:

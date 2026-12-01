@@ -11,6 +11,7 @@ linter:
     lines_longer_than_80_chars: false # we use 120 (at least for now)
     sort_pub_dependencies: false # Tomek has a custom order
     require_trailing_commas: false # clashes with the new formatter
+    async_return_with_no_await: false # clashes with unnecessary_await_in_return (`return x` vs `return await x`)
 
 analyzer:
   language:

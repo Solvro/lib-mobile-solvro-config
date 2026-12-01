@@ -58,7 +58,7 @@ jobs:
       - uses: dart-lang/setup-dart@v1
         if: ${{ steps.release.outputs.prs_created == 'true' }}
         with:
-          sdk: "3.11.5"
+          sdk: "3.14.0"
 
       - name: 📦 Install Dependencies
         if: ${{ steps.release.outputs.prs_created == 'true' }}
