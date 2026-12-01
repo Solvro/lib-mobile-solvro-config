@@ -55,9 +55,9 @@ abstract class _SolvroRule extends AnalysisRule {
 
 bool _isType(DartType? type, String name) => type?.getDisplayString() == name;
 
-NamedExpression? _namedArgument(ArgumentList arguments, String name) {
+NamedArgument? _namedArgument(ArgumentList arguments, String name) {
   for (final argument in arguments.arguments) {
-    if (argument is NamedExpression && argument.name.label.name == name) {
+    if (argument is NamedArgument && argument.name.lexeme == name) {
       return argument;
     }
   }
@@ -142,8 +142,8 @@ class AvoidConsecutiveSliverToBoxAdapterRule extends _SolvroRule {
       return false;
     }
     for (final argument in element.argumentList.arguments) {
-      if (argument is NamedExpression && argument.name.label.name == "sliver") {
-        if (argument.expression.staticType?.getDisplayString() ==
+      if (argument is NamedArgument && argument.name.lexeme == "sliver") {
+        if (argument.argumentExpression.staticType?.getDisplayString() ==
             "SliverToBoxAdapter") {
           return true;
         }
@@ -213,7 +213,7 @@ class AvoidSingleChildRule extends _SolvroRule {
         final childrenArg =
             _namedArgument(node.argumentList, "children") ??
             _namedArgument(node.argumentList, "slivers");
-        final expression = childrenArg?.expression;
+        final expression = childrenArg?.argumentExpression;
         if (expression is! ListLiteral || expression.elements.length != 1) {
           return;
         }
@@ -318,14 +318,10 @@ class AddHapticFeedbackOnUserInteractionRule extends _SolvroRule {
     final hapticWrappers = _configuredHapticWrappers(context);
     final hapticOwningWidgets = _configuredHapticOwningWidgets(context);
 
-    registry.addNamedExpression(
+    registry.addNamedArgument(
       this,
-      _NamedExpressionVisitor(this, (node) {
-        if (!{
-          "onTap",
-          "onPressed",
-          "onLongPress",
-        }.contains(node.name.label.name)) {
+      _NamedArgumentVisitor(this, (node) {
+        if (!{"onTap", "onPressed", "onLongPress"}.contains(node.name.lexeme)) {
           return;
         }
 
@@ -333,7 +329,7 @@ class AddHapticFeedbackOnUserInteractionRule extends _SolvroRule {
           return;
         }
 
-        final source = node.expression.toString();
+        final source = node.argumentExpression.toString();
         if (!hapticWrappers.any(source.contains)) {
           reportAtNode(node);
         }
@@ -342,7 +338,7 @@ class AddHapticFeedbackOnUserInteractionRule extends _SolvroRule {
   }
 
   static bool _isCallbackInHapticOwningWidget(
-    NamedExpression node,
+    NamedArgument node,
     List<String> hapticOwningWidgets,
   ) {
     final argumentList = node.parent;
@@ -385,9 +381,7 @@ class AddHapticFeedbackOnUserInteractionRule extends _SolvroRule {
       return defaultValues;
     }
 
-    final optionsFile = package.root.getChildAssumingFile(
-      "analysis_options.yaml",
-    );
+    final optionsFile = package.root.getFile("analysis_options.yaml");
     if (!optionsFile.exists) {
       return defaultValues;
     }
@@ -471,14 +465,10 @@ class AvoidHapticFeedbackInHapticOwningWidgetRule extends _SolvroRule {
           context,
         );
 
-    registry.addNamedExpression(
+    registry.addNamedArgument(
       this,
-      _NamedExpressionVisitor(this, (node) {
-        if (!{
-          "onTap",
-          "onPressed",
-          "onLongPress",
-        }.contains(node.name.label.name)) {
+      _NamedArgumentVisitor(this, (node) {
+        if (!{"onTap", "onPressed", "onLongPress"}.contains(node.name.lexeme)) {
           return;
         }
 
@@ -489,7 +479,7 @@ class AvoidHapticFeedbackInHapticOwningWidgetRule extends _SolvroRule {
           return;
         }
 
-        final source = node.expression.toString();
+        final source = node.argumentExpression.toString();
         if (hapticWrappers.any(source.contains)) {
           reportAtNode(node);
         }
@@ -883,13 +873,13 @@ class _InstanceVisitor extends SimpleAstVisitor<void> {
       check(node);
 }
 
-class _NamedExpressionVisitor extends SimpleAstVisitor<void> {
-  _NamedExpressionVisitor(this.rule, this.check);
+class _NamedArgumentVisitor extends SimpleAstVisitor<void> {
+  _NamedArgumentVisitor(this.rule, this.check);
 
   final AnalysisRule rule;
-  final void Function(NamedExpression node) check;
+  final void Function(NamedArgument node) check;
   @override
-  void visitNamedExpression(NamedExpression node) => check(node);
+  void visitNamedArgument(NamedArgument node) => check(node);
 }
 
 class _ListLiteralVisitor extends SimpleAstVisitor<void> {

@@ -5,17 +5,17 @@ version: 1.9.0
 repository: https://github.com/Solvro/lib-mobile-solvro-config
 
 environment:
-  sdk: ">=3.11.0 <4.0.0"
+  sdk: ">=3.12.0 <4.0.0"
 
 dependencies:
-  analysis_server_plugin: ^0.3.14
-  analyzer: ^12.0.0
+  analysis_server_plugin: ^0.3.21
+  analyzer: ">=13.0.0 <15.0.0"
   args: ^2.7.0
   cli_completion: ^0.5.1
   mason_logger: ^0.3.5
   pub_updater: ^0.5.0
-  riverpod_lint: ^3.1.4
-  total_lints: ^3.11.0
+  riverpod_lint: ^3.1.9
+  total_lints: ^3.14.0
   commitlint_cli: ^0.8.1
   husky: ^0.1.7
   lint_staged: ^0.5.1
