@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.10.0](https://github.com/Solvro/lib-mobile-solvro-config/compare/v1.9.0...v1.10.0) (2026-12-01)
+
+
+### Features
+
+* support analyzer 13-14 so analysis server plugins load on Dart 3.14 ([#51](https://github.com/Solvro/lib-mobile-solvro-config/issues/51)) ([75b944a](https://github.com/Solvro/lib-mobile-solvro-config/commit/75b944abfe78e97e7c801bf1de656dbe1c486bac))
+
+
+### Bug Fixes
+
+* **ci:** remove deprecated --delete-conflicting-outputs flag ([#47](https://github.com/Solvro/lib-mobile-solvro-config/issues/47)) ([9064a4d](https://github.com/Solvro/lib-mobile-solvro-config/commit/9064a4d81acf4db363528885bd354425fe9f0317))
+
 ## [1.9.0](https://github.com/Solvro/lib-mobile-solvro-config/compare/v1.8.0...v1.9.0) (2026-07-05)
 
 
