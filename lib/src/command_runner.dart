@@ -39,6 +39,7 @@ class SolvroConfigCommandRunner extends CompletionCommandRunner<int> {
 
     // Add sub commands
     addCommand(InstallSolvroCommand(logger: _logger));
+    addCommand(MetricsCommand(logger: _logger));
     addCommand(UpdateCommand(logger: _logger, pubUpdater: _pubUpdater));
   }
 

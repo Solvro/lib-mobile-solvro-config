@@ -2,6 +2,7 @@ import "package:mason_logger/mason_logger.dart";
 import "package:process_run/shell.dart";
 
 import "add_commitlint.dart";
+import "add_dependency_validator.dart";
 import "add_lint_staged_to_pubspec.dart";
 import "add_linter.dart";
 import "ci/add_commitlint_ci.dart";
@@ -23,6 +24,7 @@ Future<void> installSolvroApp(
   logger.info(green.wrap("Added husky hooks"));
   addLinter(yamlName, logger);
   addCommitLint(logger);
+  addDependencyValidatorConfig(logger);
   await addLintStageToPubspec(logger);
   if (installAppVersion) {
     addFlutterCI(logger);
