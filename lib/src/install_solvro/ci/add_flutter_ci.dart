@@ -1,10 +1,11 @@
 import "dart:io";
 
 import "package:mason_logger/mason_logger.dart";
+import "package:path/path.dart" as p;
 
 import "add_ci_if_not_exist.dart";
 
-void addFlutterCI(Logger logger) {
+void addFlutterCI(Logger logger, {Directory? root}) {
   const workflowContent = '''
 name: CI
 
@@ -46,6 +47,15 @@ jobs:
       - name: generate files
         run: dart run build_runner build
 
+      - name: Check unused files
+        run: dart run solvro_config metrics check-unused-files lib
+
+      - name: Check unused code
+        run: dart run solvro_config metrics check-unused-code lib
+
+      - name: Validate dependencies
+        run: dart run dependency_validator
+
       - name: Analyze project source
         run: flutter analyze --fatal-infos
 
@@ -53,6 +63,8 @@ jobs:
         run: flutter test
   ''';
 
-  addCI(logger, "flutter_ci", workflowContent);
-  File("example.env").createSync(recursive: true);
+  addCI(logger, "flutter_ci", workflowContent, root: root);
+  File(
+    p.normalize(p.join(root?.path ?? ".", "example.env")),
+  ).createSync(recursive: true);
 }

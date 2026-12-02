@@ -1,0 +1,36 @@
+# Code metrics and unused-code checks (dart_code_linter).
+#
+# Already included by app.yaml and package.yaml. To use it on its own:
+#
+#   include: package:solvro_config/metrics.yaml
+#
+# Then run (dart_code_linter comes with solvro_config, no need to add it):
+#
+#   dart run solvro_config metrics analyze lib
+#   dart run solvro_config metrics check-unused-files lib
+#   dart run solvro_config metrics check-unused-code lib
+#
+# `check-unused-files` / `check-unused-code` ignore excludes from this file, so
+# `solvro_config metrics` passes the same generated-code patterns as
+# `--exclude`. Keep the list below in sync with `generatedCodeExcludes` in
+# lib/src/commands/metrics_command.dart.
+
+dart_code_linter:
+  metrics:
+    cyclomatic-complexity: 20
+    source-lines-of-code: 100 # per function / method
+    number-of-parameters: 6
+    maximum-nesting-level: 5
+  metrics-exclude:
+    - test/**
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "**/*.gform.dart"
+    - "**/*.gen.dart"
+    - "**/routes.zen.dart"
+    - "lib/i18n/*.g.dart"
+    - "lib/gen/**"
+    - "**/generated/**"
+    - "lib/migrations/**"
+    - build/**
+    - "**/build/**"
