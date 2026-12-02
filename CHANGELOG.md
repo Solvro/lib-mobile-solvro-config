@@ -5,10 +5,10 @@
 ### Features
 
 * bundle `dart_code_linter` and `dependency_validator`, so apps don't need to add them
-* add `solvro_config metrics`, which forwards to `dart_code_linter` and excludes generated code from `check-unused-files` and `check-unused-code`
+* add `solvro_config metrics`, which forwards to `dart_code_linter` and excludes generated code from the `check-*` commands
 * add `metrics.yaml` (included by `app.yaml` and `package.yaml`) with metric thresholds and generated-code excludes
 * `solvro_config install` writes `dart_dependency_validator.yaml` to the package and every pub workspace member
-* generated Flutter CI checks unused files, unused code and dependencies after `build_runner`
+* generated Flutter CI checks unused files, unused code, unnecessary nullable parameters and dependencies after `build_runner`
 
 ## [1.10.0](https://github.com/Solvro/lib-mobile-solvro-config/compare/v1.9.0...v1.10.0) (2026-12-01)
 

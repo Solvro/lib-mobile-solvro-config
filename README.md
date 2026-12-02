@@ -22,6 +22,7 @@ $ solvro_config install --package
 $ solvro_config metrics analyze lib
 $ solvro_config metrics check-unused-files lib
 $ solvro_config metrics check-unused-code lib
+$ solvro_config metrics check-unnecessary-nullable lib
 
 # Show CLI version
 $ solvro_config --version
@@ -38,7 +39,7 @@ dev dependency.
 - `analysis_options.yaml`
 - `commitlint.yaml`
 - `dart_dependency_validator.yaml`, also in every pub workspace member
-- the GitHub workflows, including Flutter CI with unused-code and dependency checks
+- the GitHub workflows, including Flutter CI with unused-code, nullable-parameter and dependency checks
 - `.github/dependabot.yaml`
 
 ## Metrics and unused code
@@ -66,19 +67,40 @@ dart_code_linter:
 dart run solvro_config metrics analyze lib
 dart run solvro_config metrics check-unused-files lib
 dart run solvro_config metrics check-unused-code lib
+dart run solvro_config metrics check-unnecessary-nullable lib
 ```
 
+`check-unnecessary-nullable` reports nullable parameters (`String?`) that
+never receive `null` at any call site, so they can be made non-nullable.
+
 `solvro_config metrics` passes its arguments straight to
-`dart_code_linter`'s `metrics` CLI. `check-unused-files` and
-`check-unused-code` don't read excludes from `analysis_options.yaml`, so for
-those two the wrapper adds the generated-code patterns as `--exclude`. If you
-pass your own `--exclude`, it replaces the default.
+`dart_code_linter`'s `metrics` CLI. The `check-*` commands don't read excludes
+from `analysis_options.yaml`, so for those the wrapper adds the generated-code
+patterns as `--exclude`. If you pass your own `--exclude`, it replaces the
+default.
 `dart run dart_code_linter:metrics ...` also works, but without those
 excludes.
 
 Pass every directory that has entry points, for example
 `check-unused-files lib bin` for a Serverpod server. Otherwise files used only
 from `bin/` are reported as unused.
+
+### Unused translations
+
+`check-unused-l10n` reports translations that are never used. It isn't in the
+generated CI, because with `flutter gen-l10n` it gives false positives
+(checked with dart_code_linter 4.4.5):
+
+- it doesn't see `AppLocalizations.of(context)!.key` or a
+  `context.l10n.key` extension getter, only a local variable
+  (`final l10n = AppLocalizations.of(context)!; l10n.key`)
+- it always reports the generated `delegate` and `localeName`
+
+To try it anyway:
+
+```sh
+dart run solvro_config metrics check-unused-l10n lib --class-pattern '^AppLocalizations$'
+```
 
 ## Dependency validation
 
@@ -128,6 +150,7 @@ With [melos](https://pub.dev/packages/melos):
 ```sh
 melos exec --dir-exists=lib -- dart run solvro_config metrics check-unused-files lib
 melos exec --dir-exists=lib -- dart run solvro_config metrics check-unused-code lib
+melos exec --dir-exists=lib -- dart run solvro_config metrics check-unnecessary-nullable lib
 ```
 
 ## Haptic feedback

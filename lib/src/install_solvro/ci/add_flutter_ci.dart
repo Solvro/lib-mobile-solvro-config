@@ -53,6 +53,9 @@ jobs:
       - name: Check unused code
         run: dart run solvro_config metrics check-unused-code lib
 
+      - name: Check unnecessary nullable parameters
+        run: dart run solvro_config metrics check-unnecessary-nullable lib
+
       - name: Validate dependencies
         run: dart run dependency_validator
 

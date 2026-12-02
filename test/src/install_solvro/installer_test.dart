@@ -144,12 +144,16 @@ workspace:
       final unusedCode = indexOfRun(
         "dart run solvro_config metrics check-unused-code lib",
       );
+      final unnecessaryNullable = indexOfRun(
+        "dart run solvro_config metrics check-unnecessary-nullable lib",
+      );
       final deps = indexOfRun("dart run dependency_validator");
 
       expect(buildRunner, isNonNegative);
       expect(unusedFiles, greaterThan(buildRunner));
       expect(unusedCode, greaterThan(unusedFiles));
-      expect(deps, greaterThan(unusedCode));
+      expect(unnecessaryNullable, greaterThan(unusedCode));
+      expect(deps, greaterThan(unnecessaryNullable));
     });
 
     test("does not overwrite existing workflow and example.env", () {

@@ -49,11 +49,22 @@ void main() {
       ]);
     });
 
-    test("adds generated-code excludes to check-unused-code", () async {
-      await commandRunner.run(["test-metrics", "check-unused-code", "lib"]);
+    for (final command in [
+      "check-unused-code",
+      "check-unnecessary-nullable",
+      "check-unused-l10n",
+    ]) {
+      test("adds generated-code excludes to $command", () async {
+        await commandRunner.run(["test-metrics", command, "lib"]);
 
-      expect(forwarded.single, contains(generatedCodeExcludeArg));
-    });
+        expect(forwarded.single, [
+          command,
+          "lib",
+          "--exclude",
+          generatedCodeExcludeArg,
+        ]);
+      });
+    }
 
     test("keeps an --exclude passed by the user", () async {
       await commandRunner.run([

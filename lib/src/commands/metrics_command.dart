@@ -29,15 +29,20 @@ const generatedCodeExcludes = [
 String get generatedCodeExcludeArg =>
     "{${generatedCodeExcludes.map((pattern) => pattern.startsWith("**/") ? "/$pattern" : pattern).join(",")}}";
 
-const _commandsWithExclude = {"check-unused-files", "check-unused-code"};
+const _commandsWithExclude = {
+  "check-unused-files",
+  "check-unused-code",
+  "check-unnecessary-nullable",
+  "check-unused-l10n",
+};
 
 /// {@template metrics_command}
 /// Forwards to the `metrics` CLI of `dart_code_linter`, bundled with
 /// solvro_config.
 ///
-/// `check-unused-files` and `check-unused-code` ignore `analyzer: exclude`
-/// from `analysis_options.yaml`, so this command passes
-/// [generatedCodeExcludes] as `--exclude` unless one is given.
+/// The `check-*` commands ignore `analyzer: exclude` from
+/// `analysis_options.yaml`, so this command passes [generatedCodeExcludes]
+/// as `--exclude` unless one is given.
 /// {@endtemplate}
 class MetricsCommand extends Command<int> {
   /// {@macro metrics_command}
@@ -56,7 +61,8 @@ class MetricsCommand extends Command<int> {
   @override
   String get description =>
       "Run dart_code_linter metrics (analyze, check-unused-files, "
-      "check-unused-code, ...) with Solvro defaults.";
+      "check-unused-code, check-unnecessary-nullable, ...) with Solvro "
+      "defaults.";
 
   @override
   String get invocation =>
@@ -74,7 +80,7 @@ class MetricsCommand extends Command<int> {
     return ExitCode.success.code;
   }
 
-  /// Adds the generated-code `--exclude` to the unused-code checks, unless
+  /// Adds the generated-code `--exclude` to the `check-*` commands, unless
   /// [args] already set one.
   static List<String> withDefaultExcludes(List<String> args) {
     if (args.isEmpty || !_commandsWithExclude.contains(args.first)) {
