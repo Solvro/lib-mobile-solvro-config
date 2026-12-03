@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.0](https://github.com/Solvro/lib-mobile-solvro-config/compare/v1.10.0...v1.11.0) (2026-12-02)
+
+
+### Features
+
+* bundle dart_code_linter and dependency_validator in solvro_config ([#52](https://github.com/Solvro/lib-mobile-solvro-config/issues/52)) ([4e7bd37](https://github.com/Solvro/lib-mobile-solvro-config/commit/4e7bd376fe3041c063efb1a805bd258c7ba6bc77))
+
 ## 1.11.0
 
 ### Features
